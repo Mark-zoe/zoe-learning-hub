@@ -1,0 +1,7 @@
+'use client';
+import { useState } from 'react';
+import { Search } from 'lucide-react';
+import { SUBJECTS } from '@/lib/catalogue';
+import { SubjectCard } from './subject-card';
+import { Empty } from './ui';
+export function SubjectsBrowser({ selected = [], counts = {}, explore = true }: { selected?: string[]; counts?: Record<string, number>; explore?: boolean }) { const [query, setQuery] = useState(''); const [filter, setFilter] = useState('all'); const subjects = SUBJECTS.filter((s) => (filter !== 'selected' || selected.includes(s.slug)) && s.name.toLowerCase().includes(query.toLowerCase())); return <><div className="toolbar"><div className="input-wrap"><Search size={18}/><input aria-label="Search subjects" placeholder="Search subjects…" value={query} onChange={(e) => setQuery(e.target.value)}/></div><div className="tabs" style={{ marginBottom: 0 }}><button className={filter === 'all' ? 'active' : ''} onClick={() => setFilter('all')}>All subjects ({SUBJECTS.length})</button>{selected.length > 0 && <button className={filter === 'selected' ? 'active' : ''} onClick={() => setFilter('selected')}>My subjects ({selected.length})</button>}</div></div>{subjects.length ? <div className="subject-grid" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(220px,1fr))' }}>{subjects.map((s) => <SubjectCard key={s.slug} subject={s} selected={selected.includes(s.slug)} lessons={counts[s.slug] || 0} explore={explore}/>)}</div> : <Empty title="No subjects found" description="Try another subject name or clear your search."/>}</>; }

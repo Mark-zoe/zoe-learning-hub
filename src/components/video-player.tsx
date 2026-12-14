@@ -1,0 +1,5 @@
+'use client';
+import { useState } from 'react';
+import { ExternalLink } from 'lucide-react';
+import { youtubeEmbed } from '@/lib/utils';
+export function VideoPlayer({ url, title }: { url: string; title: string }) { const [failed, setFailed] = useState(false); const embed = youtubeEmbed(url); if (!embed) return <p className="muted">This video link is not a supported YouTube URL. <a className="text-link" href={url} target="_blank" rel="noreferrer">Open resource <ExternalLink size={13}/></a></p>; return <div><div className="video-frame"><iframe src={embed} title={title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen onError={() => setFailed(true)}/></div><p className="muted" style={{ fontSize: 11, marginTop: 7 }}>{failed ? 'The player could not load. ' : ''}If a video is private, unavailable or embedding is disabled, <a className="text-link" href={url} target="_blank" rel="noreferrer">open it on YouTube <ExternalLink size={12}/></a>.</p></div>; }

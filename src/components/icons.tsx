@@ -1,0 +1,3 @@
+import { Atom, BookOpen, BriefcaseBusiness, Calculator, ChartNoAxesCombined, FlaskConical, Globe2, HeartPulse, House, Landmark, Languages, Leaf, Monitor, Music2, Palette, type LucideProps } from 'lucide-react';
+const icons = { atom: Atom, book: BookOpen, briefcase: BriefcaseBusiness, calculator: Calculator, chart: ChartNoAxesCombined, flask: FlaskConical, globe: Globe2, heart: HeartPulse, home: House, landmark: Landmark, languages: Languages, leaf: Leaf, monitor: Monitor, music: Music2, palette: Palette };
+export function SubjectIcon({ name, ...props }: LucideProps & { name: string }) { const Icon = icons[name as keyof typeof icons] || BookOpen; return <Icon {...props} />; }

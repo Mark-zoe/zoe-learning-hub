@@ -1,0 +1,4 @@
+import { CheckCircle2 } from 'lucide-react';
+import { Logo } from './logo';
+import { AuthForm } from './auth-form';
+export function AuthLayout({ mode, next }: { mode: 'login' | 'register' | 'forgot' | 'reset'; next?: string }) { return <div className="auth-layout"><section className="auth-story"><Logo/><div><h1>Big dreams.<br/>One smart <span>study plan.</span></h1><p>Build understanding, practise consistently and move towards your JAMB goals with confidence.</p><ul><li><CheckCircle2 size={18}/> Structured, subject-based learning</li><li><CheckCircle2 size={18}/> Real quiz scores and explanations</li><li><CheckCircle2 size={18}/> Progress that reflects your effort</li></ul></div><small>Made for Nigerian learners. Built for your future.</small></section><section className="auth-form-side"><div style={{ width: '100%', maxWidth: 400 }}><div className="auth-mobile-brand"><Logo/></div><AuthForm mode={mode} next={next}/></div></section></div>; }

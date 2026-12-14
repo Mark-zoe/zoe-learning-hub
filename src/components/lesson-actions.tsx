@@ -1,0 +1,6 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { CheckCircle2 } from 'lucide-react';
+import { createClient } from '@/lib/supabase/browser';
+import { errorMessage } from '@/lib/utils';
+export function LessonActions({ lessonId, completed = false }: { lessonId: string; completed?: boolean }) { const [done, setDone] = useState(completed); const [busy, setBusy] = useState(false); const [error, setError] = useState(''); useEffect(() => { let active = true; const db = createClient(); void db.rpc('zoe_set_lesson_progress', { p_lesson: lessonId, p_status: 'in_progress' }).then(({ error }) => { if (active && error) setError(error.message); }); return () => { active = false; }; }, [lessonId]); async function complete() { setBusy(true); setError(''); try { const { error } = await createClient().rpc('zoe_set_lesson_progress', { p_lesson: lessonId, p_status: 'completed' }); if (error) throw error; setDone(true); } catch (error) { setError(errorMessage(error)); } finally { setBusy(false); } } return <><button className={`button ${done ? 'secondary' : 'primary'} full`} onClick={complete} disabled={busy || done}><CheckCircle2 size={17}/>{done ? 'Lesson completed' : busy ? 'Saving…' : 'Mark as completed'}</button>{error && <p role="alert" style={{ color: '#b72d43', fontSize: 11, marginTop: 8 }}>{error}</p>}</>; }
