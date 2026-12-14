@@ -13,3 +13,4 @@ test-results/
 .vercel/
 public/pdf/
 .cache/
+.git-credentials
