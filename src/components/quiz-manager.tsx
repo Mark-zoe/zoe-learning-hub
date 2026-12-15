@@ -25,7 +25,7 @@ function QuizDetailsForm({ quiz, subjects, topics, lessons, busy, onSave }: { qu
   const [lessonId, setLessonId] = useState(quiz.lesson_id || '');
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
+    const form = new FormData(event.currentTarget);
     void onSave({
       title: String(form.get('title')),
       description: String(form.get('description')),
@@ -109,7 +109,7 @@ export function QuizManager({ subjects, topics, lessons, quizzes }: { subjects: 
 
   async function create(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
+    const form = new FormData(event.currentTarget);
     setBusy(true); setError(''); setMessage('');
     try {
       const timeLimit = parseTimeLimit(form.get('time_limit'));
@@ -152,7 +152,8 @@ export function QuizManager({ subjects, topics, lessons, quizzes }: { subjects: 
 
   async function saveQuestion(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = event.currentTarget;
+    const element = event.currentTarget;
+    const form = new FormData(element);
     const wasEditing = Boolean(editing);
     setBusy(true); setError(''); setMessage('');
     try {
@@ -169,7 +170,7 @@ export function QuizManager({ subjects, topics, lessons, quizzes }: { subjects: 
       if (error) throw error;
       setMessage(wasEditing ? 'Question updated.' : 'Question added — add another one below.');
       setEditing(null);
-      if (!wasEditing) form.reset();
+      if (!wasEditing) element.reset();
       await loadQuestions(quizId);
     } catch (e) { setError(errorMessage(e)); } finally { setBusy(false); }
   }
