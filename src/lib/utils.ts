@@ -8,3 +8,4 @@ export function youtubeId(value: string): string | null { try { const url = new 
 export function youtubeEmbed(value: string) { const id = youtubeId(value); return id ? `https://www.youtube-nocookie.com/embed/${id}` : null; }
 export function safeDestination(value: string | null) { if (!value || !value.startsWith('/') || value.startsWith('//') || value.includes('\\')) return '/dashboard'; return value; }
 export function scoreResult(total: number, correct: number) { if (total < 1 || correct < 0 || correct > total) throw new Error('Invalid assessment score.'); return { total, correct, incorrect: total - correct, percentage: Math.round((correct / total) * 100) }; }
+export function formatClock(ms: number) { const total = Math.max(0, Math.ceil(ms / 1000)); const minutes = Math.floor(total / 60); return `${minutes}:${String(total % 60).padStart(2, '0')}`; }

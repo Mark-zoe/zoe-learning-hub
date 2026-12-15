@@ -15,3 +15,13 @@
 .password-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;background:transparent;color:#8b97a8;border-radius:7px;cursor:pointer}
 .password-toggle:hover{color:#4b5568;background:#f1f4f9}
 .password-toggle:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+
+/* quiz editor and timer */
+.question-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 16px;margin-top:10px}
+.question-card-head{display:flex;gap:10px;align-items:flex-start}
+.question-option{display:flex;gap:8px;align-items:center;font-size:13px;padding:5px 0;color:#374151}
+.question-option>span:first-child{font-weight:700;color:var(--muted);width:18px;flex-shrink:0}
+.correct-mark{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#17846e;background:#e7f6f1;border-radius:999px;padding:2px 9px;white-space:nowrap;flex-shrink:0}
+.pill.timer{background:#eaf1fd;color:#3c70c2}
+.pill.timer.urgent{background:#fee9ec;color:#bf3344;animation:timer-pulse 1s ease-in-out infinite}
+@keyframes timer-pulse{0%,100%{opacity:1}50%{opacity:.55}}

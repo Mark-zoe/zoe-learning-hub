@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ENGLISH, SUBJECTS, normalizeSelection, validateSelection, targetLabel } from '../../src/lib/catalogue';
-import { percent, scoreResult, safeDestination, safeUrl, youtubeEmbed, youtubeId } from '../../src/lib/utils';
+import { percent, scoreResult, formatClock, safeDestination, safeUrl, youtubeEmbed, youtubeId } from '../../src/lib/utils';
 
 test('catalogue contains 25 unique JAMB subjects and compulsory English',()=>{assert.equal(SUBJECTS.length,25);assert.equal(new Set(SUBJECTS.map(s=>s.slug)).size,25);assert.ok(SUBJECTS.some(s=>s.slug===ENGLISH));});
 test('selection normalizes duplicates and always includes English',()=>{assert.deepEqual(normalizeSelection(['mathematics','mathematics','government','invalid']),['english','mathematics','government']);});
@@ -10,3 +10,4 @@ test('target labels are goals, not score predictions',()=>{assert.equal(targetLa
 test('YouTube standard, short, embed and Shorts URLs are supported',()=>{const id='dQw4w9WgXcQ';for(const url of [`https://www.youtube.com/watch?v=${id}`,`https://youtu.be/${id}?si=test`,`https://www.youtube.com/embed/${id}`,`https://www.youtube.com/shorts/${id}`,`https://m.youtube.com/watch?v=${id}`])assert.equal(youtubeId(url),id);assert.equal(youtubeEmbed(`https://youtu.be/${id}`),`https://www.youtube-nocookie.com/embed/${id}`);assert.equal(youtubeId('https://evil.example/watch?v=dQw4w9WgXc'),null);assert.equal(youtubeId('https://youtube.com.evil.example/watch?v=dQw4w9WgXc'),null);});
 test('unsafe destinations and URLs are rejected',()=>{assert.equal(safeDestination('//evil.example'),'/dashboard');assert.equal(safeDestination('/\\evil.example'),'/dashboard');assert.equal(safeDestination('/dashboard'),'/dashboard');assert.equal(safeUrl('javascript:alert(1)'),null);assert.equal(safeUrl('https://user:pass@example.com/a.pdf'),null);assert.equal(safeUrl('https://example.com/a.pdf','pdf'),'https://example.com/a.pdf');});
 test('scores and completion percentages are calculated from real totals',()=>{assert.deepEqual(scoreResult(20,15),{total:20,correct:15,incorrect:5,percentage:75});assert.equal(percent(0,0),0);assert.equal(percent(3,4),75);assert.throws(()=>scoreResult(0,0));assert.throws(()=>scoreResult(4,5));});
+test('formatClock renders countdowns and clamps at zero',()=>{assert.equal(formatClock(0),'0:00');assert.equal(formatClock(65400),'1:06');assert.equal(formatClock(-250),'0:00');assert.equal(formatClock(3600000),'60:00');});
