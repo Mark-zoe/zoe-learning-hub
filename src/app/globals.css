@@ -16,6 +16,12 @@
 .password-toggle:hover{color:#4b5568;background:#f1f4f9}
 .password-toggle:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
 
+/* lesson lists: Tailwind preflight strips markers, so restore them */
+ul,ol{margin:0;padding-inline-start:24px}
+ul{list-style:disc}
+ol{list-style:decimal}
+li{margin:5px 0}
+
 /* quiz editor and timer */
 .question-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px 16px;margin-top:10px}
 .question-card-head{display:flex;gap:10px;align-items:flex-start}
